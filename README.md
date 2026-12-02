@@ -29,7 +29,7 @@ tp-noel-mongodb/
 ├── public/
 │   ├── index.html         # tableau de bord
 │   ├── style.css          # mise en forme
-│   └── app.js             # appels fetch et interactions
+│   └── script.js          # appels fetch et interactions
 ├── schema-dons.json       # règle de validation de la collection dons
 ├── server.js              # serveur Express et routes API
 ├── package.json
@@ -245,7 +245,7 @@ curl -X POST http://localhost:3000/api/dons \
 | Insertion d'un don valide + date serveur | `POST /api/dons` + formulaire |
 | Modification depuis l'interface | fenêtre d'édition + `PATCH /api/dons/:id` |
 | Suppression avec confirmation et cas invalides | `confirm()` + `DELETE /api/dons/:id` (`400`, `404`) |
-| Liste, filtre par catégorie, actualisation | `GET /api/dons?categorie=`, `public/app.js` |
+| Liste, filtre par catégorie, actualisation | `GET /api/dons?categorie=`, `public/script.js` |
 | Dépôt propre et documenté | ce `README.md`, `.gitignore`, dépôt Git |
 
 ---

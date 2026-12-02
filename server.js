@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 3000;
 // Lire le JSON envoyé par le navigateur (formulaires en fetch).
 app.use(express.json());
 
-// Servir les fichiers de public/ (index.html, style.css, app.js).
+// Servir les fichiers de public/ (index.html, style.css, script.js).
 app.use(express.static(path.join(__dirname, "public")));
 
 /* ------------------------------------------------------------------ */
