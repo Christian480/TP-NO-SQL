@@ -1,0 +1,53 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "Validation des dons de jouets",
+    "description": "Règle de validation de la collection dons (Noël solidaire).",
+    "required": ["donneur", "produit", "categorie", "quantite", "dateReception"],
+    "properties": {
+      "donneur": {
+        "bsonType": "string",
+        "minLength": 2,
+        "maxLength": 80,
+        "description": "Nom du donneur (personne, association, entreprise)."
+      },
+      "produit": {
+        "bsonType": "string",
+        "minLength": 2,
+        "maxLength": 200,
+        "description": "Nom du jouet ou du produit reçu."
+      },
+      "categorie": {
+        "bsonType": "string",
+        "enum": [
+          "imaginaire",
+          "construction",
+          "figurine et collection",
+          "véhicule",
+          "jeu de société",
+          "électronique",
+          "poupée",
+          "créatif",
+          "sport",
+          "livre et audio",
+          "puzzle",
+          "peluche",
+          "déguisement et action",
+          "plein air et nature",
+          "sciences et éducatif"
+        ],
+        "description": "Catégorie du jouet, alignée sur les souhaits des lettres."
+      },
+      "quantite": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 1000,
+        "description": "Nombre de jouets reçus pour ce don (entier positif)."
+      },
+      "dateReception": {
+        "bsonType": "date",
+        "description": "Date de réception générée par le serveur."
+      }
+    }
+  }
+}

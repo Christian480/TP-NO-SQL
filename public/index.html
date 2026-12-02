@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noël solidaire — Tableau de bord</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Barre latérale -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="logo-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Noël solidaire</h1>
+            <small>Métropole de Lyon</small>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#section-kpis" class="active">Vue d'ensemble</a>
+          <a href="#section-besoins">Besoins &amp; classements</a>
+          <a href="#section-collecte">Suivi des dons</a>
+        </nav>
+      </div>
+
+      <div class="user-card">
+        <div class="avatar" aria-hidden="true">P</div>
+        <div>
+          <strong>Patricia</strong>
+          <span>Coordinatrice de la collecte</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2>Tableau de bord de la collecte</h2>
+          <p class="subtitle">Souhaits des enfants et dons reçus, en temps réel.</p>
+        </div>
+        <span class="badge-live" id="etat-connexion">Base connectée</span>
+      </header>
+
+      <!-- Indicateurs -->
+      <section id="section-kpis" class="kpi-grid" aria-label="Indicateurs clés">
+        <article class="kpi-card primary">
+          <span class="kpi-label">Jouets collectés / souhaits</span>
+          <p class="kpi-value">
+            <span id="quantite-collectee">0</span>
+            <span class="kpi-separator">/</span>
+            <span id="total-souhaits">0</span>
+          </p>
+          <div class="progress-track" role="progressbar" aria-label="Progression de la collecte"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <small id="progress-pct">0 % des souhaits couverts</small>
+        </article>
+
+        <article class="kpi-card">
+          <span class="kpi-label">Souhaits exprimés</span>
+          <p class="kpi-value" id="kpi-souhaits">0</p>
+          <small>Un enfant peut formuler plusieurs souhaits.</small>
+        </article>
+
+        <article class="kpi-card">
+          <span class="kpi-label">Lettres reçues</span>
+          <p class="kpi-value" id="total-lettres">0</p>
+          <small>Documents de la collection <code>lettres</code>.</small>
+        </article>
+      </section>
+
+      <!-- Classements -->
+      <section id="section-besoins" class="split-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Top 10 des produits demandés</h3>
+            <span class="tag">Priorité haute</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-rank">#</th>
+                  <th>Produit</th>
+                  <th class="right">Souhaits</th>
+                </tr>
+              </thead>
+              <tbody id="table-produits"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Répartition par catégorie</h3>
+            <span class="tag">Catalogue</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Catégorie</th>
+                  <th class="right">Demandes</th>
+                </tr>
+              </thead>
+              <tbody id="table-categories"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulaire + journal des dons -->
+      <section id="section-collecte" class="collecte-grid">
+        <div class="panel form-panel">
+          <h3>Proposer un don de jouet</h3>
+          <p class="panel-desc">Les données sont contrôlées avant leur enregistrement.</p>
+
+          <form id="form-don" novalidate>
+            <div class="field">
+              <label for="donneur">Donneur *</label>
+              <input type="text" id="donneur" name="donneur" required minlength="2" maxlength="80"
+                     placeholder="Ex. : Association Soleil" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="produit">Jouet / produit *</label>
+              <input type="text" id="produit" name="produit" required minlength="2" maxlength="200"
+                     placeholder="Ex. : Coffret créatif Aqua Gelz" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="categorie">Catégorie *</label>
+              <select id="categorie" name="categorie" required>
+                <option value="">Sélectionner une catégorie</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="quantite">Quantité *</label>
+              <input type="number" id="quantite" name="quantite" required min="1" max="1000" step="1" value="1">
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-enregistrer">Enregistrer le don</button>
+          </form>
+          <p id="form-message" class="msg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Journal des dons</h3>
+            <label class="filtre-label" for="filtre-categorie">
+              Catégorie
+              <select id="filtre-categorie" class="filter-select">
+                <option value="">Toutes les catégories</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Réception</th>
+                  <th>Donneur</th>
+                  <th>Produit</th>
+                  <th>Catégorie</th>
+                  <th class="right">Qté</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-dons"></tbody>
+            </table>
+          </div>
+          <p id="dons-message" class="msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fenêtre de modification -->
+  <dialog id="dialog-edition" aria-labelledby="titre-edition">
+    <form id="form-edition" method="dialog" novalidate>
+      <h3 id="titre-edition">Modifier le don</h3>
+
+      <div class="field">
+        <label for="edit-donneur">Donneur *</label>
+        <input type="text" id="edit-donneur" name="donneur" required minlength="2" maxlength="80">
+      </div>
+
+      <div class="field">
+        <label for="edit-produit">Jouet / produit *</label>
+        <input type="text" id="edit-produit" name="produit" required minlength="2" maxlength="200">
+      </div>
+
+      <div class="field">
+        <label for="edit-categorie">Catégorie *</label>
+        <select id="edit-categorie" name="categorie" required></select>
+      </div>
+
+      <div class="field">
+        <label for="edit-quantite">Quantité *</label>
+        <input type="number" id="edit-quantite" name="quantite" required min="1" max="1000" step="1">
+      </div>
+
+      <p id="edit-message" class="msg" role="status" aria-live="polite"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" id="btn-annuler-edition">Annuler</button>
+        <button type="submit" class="btn-primary" id="btn-valider-edition">Enregistrer les changements</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
