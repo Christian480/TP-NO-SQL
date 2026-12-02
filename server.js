@@ -8,24 +8,13 @@ const { appliquerSchemaDons } = require("./db/schema");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Lire le JSON envoyé par le navigateur (formulaires en fetch).
 app.use(express.json());
-
-// Servir les fichiers de public/ (index.html, style.css, script.js).
 app.use(express.static(path.join(__dirname, "public")));
-
-/* ------------------------------------------------------------------ */
-/* Utilitaires de validation                                           */
-/* ------------------------------------------------------------------ */
 
 function nettoyerChaine(valeur) {
   return typeof valeur === "string" ? valeur.trim() : "";
 }
 
-/**
- * Valide et normalise les champs d'un don.
- * En mode partiel (PATCH), seuls les champs présents sont contrôlés.
- */
 function extraireChampsDon(body, { partiel = false } = {}) {
   const erreurs = [];
   const champs = {};
@@ -64,7 +53,6 @@ function extraireChampsDon(body, { partiel = false } = {}) {
   return { erreurs, champs };
 }
 
-/** Traduit une erreur MongoDB en réponse JSON lisible. */
 function repondreErreurMongo(res, err, contexte) {
   if (err && err.code === 121) {
     return res.status(400).json({
@@ -76,29 +64,18 @@ function repondreErreurMongo(res, err, contexte) {
   return res.status(500).json({ erreur: `${contexte}.` });
 }
 
-/* ------------------------------------------------------------------ */
-/* Démarrage : connexion, schéma, routes puis écoute                   */
-/* ------------------------------------------------------------------ */
-
 async function demarrer() {
   const db = await connectDB();
 
-  // Garantit que la collection dons existe avec sa validation,
-  // même si le script npm run init-db n'a pas encore été lancé.
   await appliquerSchemaDons(db);
 
   const lettres = db.collection("lettres");
   const dons = db.collection("dons");
 
-  /* ---------------------------- Test ---------------------------- */
-
   app.get("/api/test", (req, res) => {
     res.json({ message: "Serveur disponible" });
   });
 
-  /* ---------------------- Statistiques / KPI --------------------- */
-
-  // Nombre de lettres enregistrées.
   app.get("/api/lettres/nombre", async (req, res) => {
     try {
       const totalLettres = await lettres.countDocuments();
@@ -108,7 +85,6 @@ async function demarrer() {
     }
   });
 
-  // Total des souhaits + quantité de jouets collectés.
   app.get("/api/tableau-de-bord", async (req, res) => {
     try {
       const [souhaitsAgg, donsAgg] = await Promise.all([
@@ -130,9 +106,6 @@ async function demarrer() {
     }
   });
 
-  /* -------------------------- Classements ------------------------ */
-
-  // Les dix produits les plus demandés.
   app.get("/api/besoins/produits", async (req, res) => {
     try {
       const produits = await lettres.aggregate([
@@ -149,7 +122,6 @@ async function demarrer() {
     }
   });
 
-  // Classement complet des catégories.
   app.get("/api/besoins/categories", async (req, res) => {
     try {
       const categories = await lettres.aggregate([
@@ -165,9 +137,6 @@ async function demarrer() {
     }
   });
 
-  /* ----------------------------- Dons ---------------------------- */
-
-  // Liste des dons, avec filtre facultatif ?categorie=...
   app.get("/api/dons", async (req, res) => {
     try {
       const filtre = {};
@@ -187,7 +156,6 @@ async function demarrer() {
     }
   });
 
-  // Enregistrer un don. La date de réception est créée côté serveur.
   app.post("/api/dons", async (req, res) => {
     const { erreurs, champs } = extraireChampsDon(req.body);
     if (erreurs.length > 0) {
@@ -207,7 +175,6 @@ async function demarrer() {
     }
   });
 
-  // Modifier un don existant (donneur, produit, catégorie, quantité).
   app.patch("/api/dons/:id", async (req, res) => {
     const { id } = req.params;
     if (!ObjectId.isValid(id)) {
@@ -241,7 +208,6 @@ async function demarrer() {
     }
   });
 
-  // Supprimer un don.
   app.delete("/api/dons/:id", async (req, res) => {
     const { id } = req.params;
     if (!ObjectId.isValid(id)) {

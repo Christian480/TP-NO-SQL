@@ -6,10 +6,6 @@ const dbName = process.env.MONGODB_DB || "noel_solidaire";
 const client = new MongoClient(uri);
 let db = null;
 
-/**
- * Ouvre la connexion à MongoDB une seule fois, puis renvoie la base.
- * Les routes et les scripts d'initialisation partagent ainsi la même connexion.
- */
 async function connectDB() {
   if (!db) {
     await client.connect();

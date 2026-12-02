@@ -1,9 +1,5 @@
 "use strict";
 
-/* ------------------------------------------------------------------ */
-/* État et utilitaires                                                 */
-/* ------------------------------------------------------------------ */
-
 const nombreFR = new Intl.NumberFormat("fr-FR");
 let categories = [];
 let donsParId = new Map();
@@ -29,14 +25,12 @@ function afficherMessage(element, texte, type) {
   element.className = "msg " + type;
 }
 
-/** Appelle l'API et transforme une réponse HTTP en erreur exploitable. */
 async function api(url, options) {
   const reponse = await fetch(url, options);
   let donnees = null;
   try {
     donnees = await reponse.json();
   } catch (_) {
-    // Réponse sans corps JSON : on garde donnees à null.
   }
   if (!reponse.ok) {
     throw new Error(
@@ -50,10 +44,6 @@ async function api(url, options) {
 function rafraichirCollecte() {
   return Promise.allSettled([chargerTableauDeBord(), chargerDons()]);
 }
-
-/* ------------------------------------------------------------------ */
-/* Démarrage                                                           */
-/* ------------------------------------------------------------------ */
 
 document.addEventListener("DOMContentLoaded", () => {
   $("form-don").addEventListener("submit", envoyerDon);
@@ -74,10 +64,6 @@ async function chargerTout() {
     chargerDons()
   ]);
 }
-
-/* ------------------------------------------------------------------ */
-/* Indicateurs                                                         */
-/* ------------------------------------------------------------------ */
 
 async function chargerTableauDeBord() {
   try {
@@ -111,10 +97,6 @@ async function chargerLettres() {
     console.error("Lettres :", err.message);
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Classements                                                         */
-/* ------------------------------------------------------------------ */
 
 async function chargerProduits() {
   try {
@@ -222,10 +204,6 @@ function remplirSelect(select, valeurs, optionVide, valeurConservee) {
     select.value = valeurConservee;
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Journal des dons                                                    */
-/* ------------------------------------------------------------------ */
 
 async function chargerDons() {
   const message = $("dons-message");
@@ -335,10 +313,6 @@ function gererActionsDons(evenement) {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Création                                                            */
-/* ------------------------------------------------------------------ */
-
 async function envoyerDon(evenement) {
   evenement.preventDefault();
 
@@ -381,10 +355,6 @@ async function envoyerDon(evenement) {
     bouton.disabled = false;
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Modification                                                        */
-/* ------------------------------------------------------------------ */
 
 function ouvrirEdition(don) {
   $("edit-donneur").value = don.donneur;
@@ -441,10 +411,6 @@ async function enregistrerModification(evenement) {
     bouton.disabled = false;
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Suppression                                                         */
-/* ------------------------------------------------------------------ */
 
 async function supprimerDon(don) {
   const confirmation = confirm(

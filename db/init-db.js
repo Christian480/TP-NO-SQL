@@ -1,14 +1,3 @@
-/**
- * Script d'initialisation de la base.
- *
- * Usage : npm run init-db
- *
- * - crée la collection dons si elle n'existe pas ;
- * - applique la règle $jsonSchema de schema-dons.json avec validationAction "error" ;
- * - ajoute les index utiles au filtrage et au tri.
- *
- * Le script peut être relancé : la validation est simplement réappliquée.
- */
 const { connectDB, closeDB } = require("./connection");
 const { appliquerSchemaDons } = require("./schema");
 

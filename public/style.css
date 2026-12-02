@@ -28,8 +28,6 @@ body {
   min-height: 100vh;
 }
 
-/* ------------------------------ Sidebar ------------------------------ */
-
 .sidebar {
   background: var(--sidebar);
   color: #fff;
@@ -105,8 +103,6 @@ body {
 .user-card strong { display: block; font-size: 0.9rem; }
 .user-card span { font-size: 0.75rem; color: #a7f3d0; }
 
-/* ------------------------------- Main -------------------------------- */
-
 .content {
   padding: 2rem 2.5rem;
   display: flex;
@@ -140,8 +136,6 @@ body {
   background: var(--danger-light);
   color: var(--danger);
 }
-
-/* ------------------------------- KPIs -------------------------------- */
 
 .kpi-grid {
   display: grid;
@@ -201,8 +195,6 @@ body {
   width: 0;
   transition: width 0.4s ease;
 }
-
-/* --------------------------- Panels & tables ------------------------- */
 
 .split-grid {
   display: grid;
@@ -305,8 +297,6 @@ tbody tr:hover td { background: #fafaf8; }
   padding: 1.5rem !important;
 }
 
-/* --------------------------- Forms & buttons ------------------------- */
-
 form { display: flex; flex-direction: column; gap: 0.85rem; }
 .field { display: flex; flex-direction: column; gap: 0.3rem; }
 label { font-size: 0.85rem; font-weight: 600; }
@@ -387,8 +377,6 @@ input:focus, select:focus {
 
 .filter-select { width: auto; min-width: 180px; padding: 0.4rem 0.6rem; }
 
-/* ------------------------------- Dialog ------------------------------ */
-
 dialog {
   border: none;
   border-radius: 14px;
@@ -406,8 +394,6 @@ dialog h3 { margin: 0 0 1rem; }
   margin-top: 0.4rem;
 }
 .dialog-actions .btn-primary { margin-top: 0; }
-
-/* ------------------------------ Responsive --------------------------- */
 
 @media (max-width: 1080px) {
   .kpi-grid { grid-template-columns: 1fr 1fr; }
