@@ -71,20 +71,20 @@ Les requêtes affichées :
 Coller par exemple :
 
 ```cypher
-MATCH p=(e:Enfant)-[:A_SOUHAITE]->(s:Souhait)-[:CONCERNE]->(p:Produit)
-RETURN p
+MATCH path=(e:Enfant)-[:A_SOUHAITE]->(s:Souhait)-[:CONCERNE]->(prod:Produit)
+RETURN path
 LIMIT 50
 ```
 
-`RETURN p` affiche aussi les relations. `RETURN e, s, p` n'affiche que les nœuds.
+`RETURN path` affiche aussi les relations. `RETURN e, s, p` n'affiche que les nœuds.
 
 Pour un graphe plus lisible, cibler un seul enfant :
 
 ```cypher
 MATCH (e:Enfant)
 WITH e LIMIT 1
-MATCH p=(e)-[:A_SOUHAITE]->(s:Souhait)-[:CONCERNE]->(p:Produit)
-RETURN p
+MATCH path=(e)-[:A_SOUHAITE]->(s:Souhait)-[:CONCERNE]->(prod:Produit)
+RETURN path
 ```
 
 ## Variables d'environnement
