@@ -47,10 +47,23 @@ Ouvrir http://localhost:3000.
 | PATCH | `/api/dons/:id` | Modifier un don |
 | DELETE | `/api/dons/:id` | Supprimer un don |
 
+## Bonus Neo4j
+
+Un mini projet graphe est disponible dans `bonus-neo4j/`.
+Il recharge les lettres et les dons dans Neo4j, puis exécute des requêtes Cypher
+(couverture des souhaits, produits demandés par plusieurs enfants, etc.).
+
+Voir `bonus-neo4j/README.md`.
+
 ## Structure
 
 ```
 tp-noel-mongodb/
+├── bonus-neo4j/
+│   ├── docker-compose.yml
+│   ├── import.js
+│   ├── queries.js
+│   └── README.md
 ├── db/
 │   ├── connection.js
 │   ├── schema.js

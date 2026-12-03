@@ -1,0 +1,18 @@
+{
+  "name": "noel-solidaire-neo4j",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bonus Neo4j du TP Noël solidaire : import du graphe des lettres et des dons.",
+  "main": "import.js",
+  "scripts": {
+    "import": "node import.js",
+    "queries": "node queries.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "mongodb": "^7.9.1",
+    "neo4j-driver": "^6.3.2"
+  }
+}
