@@ -53,6 +53,14 @@ Un mini projet graphe est disponible dans `bonus-neo4j/`.
 Il recharge les lettres et les dons dans Neo4j, puis exécute des requêtes Cypher
 (couverture des souhaits, produits demandés par plusieurs enfants, etc.).
 
+```bash
+cd bonus-neo4j
+docker compose up -d
+npm install
+npm run import
+npm run queries
+```
+
 Voir `bonus-neo4j/README.md`.
 
 ## Structure
